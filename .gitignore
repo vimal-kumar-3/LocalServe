@@ -1,0 +1,28 @@
+# Environment secrets
+.env
+*.env.local
+
+# Node / Frontend
+node_modules/
+dist/
+
+# Java / Maven
+backend/target/
+backend/.mvn/apache-maven-*/
+*.log
+
+# Database local backups
+database/backups/*.sql
+database/backups/*.dump
+
+# Never commit environment files, uploads, dumps or archives
+.env.*
+!.env.example
+backend/TAKUMI_Uploads_Test/
+TAKUMI_Uploads/
+database/backups/
+*.dump
+*.zip
+
+# Local Windows Maven repository configuration
+backend/.mvn/maven.config

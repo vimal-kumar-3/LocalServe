@@ -1,0 +1,8 @@
+target/
+# Contains a Windows D:\ repository path that must not reach the Linux build.
+.mvn/
+mvnw.cmd
+TAKUMI_Uploads_Test/
+.env
+.env.*
+*.log

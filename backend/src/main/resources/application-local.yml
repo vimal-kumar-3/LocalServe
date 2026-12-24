@@ -1,0 +1,5 @@
+# Local development profile (the default). Everything comes from application.yml,
+# so your existing environment variables keep working unchanged.
+app:
+  upload:
+    storage: ${UPLOAD_STORAGE:local}

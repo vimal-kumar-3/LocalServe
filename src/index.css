@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-cream: #FFF9F0;
+    --color-ivory: #F7ECE0;
+    --color-terracotta: #D15B34;
+    --color-terracotta-deep: #AD4523;
+    --color-ochre: #E59A28;
+    --color-brown: #3B261E;
+    --color-cocoa: #725A4D;
+    --color-sand: #E5D2BC;
+    --color-white: #FFFFFF;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-brown);
+    font-family: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* overflow-x: clip avoids breaking position: sticky and keeps scrolling buttery smooth */
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-brown);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: 'SOFT' 35, 'WONK' 0;
+  }
+
+  /* Accessible warm focus ring */
+  :focus-visible {
+    outline: 2px solid #D15B34;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  /* Subtle warm paper grain surface */
+  .bg-paper-subtle {
+    background-color: #FFF9F0;
+    background-image: radial-gradient(rgba(114, 90, 77, 0.08) 0.75px, transparent 0.75px);
+    background-size: 18px 18px;
+  }
+
+  /* Perforated vertical divider for ticket stubs */
+  .ticket-perforation-x {
+    background-image: repeating-linear-gradient(
+      to right,
+      #CEB497 0,
+      #CEB497 6px,
+      transparent 6px,
+      transparent 12px
+    );
+    height: 1.5px;
+  }
+
+  .ticket-perforation-y {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      #CEB497 0,
+      #CEB497 6px,
+      transparent 6px,
+      transparent 12px
+    );
+    width: 1.5px;
+  }
+
+  /* Physical ink-stamp aesthetic */
+  .ink-stamp {
+    position: relative;
+    letter-spacing: 0.09em;
+    font-variant-numeric: tabular-nums;
+    background-image:
+      radial-gradient(rgba(59, 38, 30, 0.07) 1px, transparent 0),
+      radial-gradient(rgba(255, 249, 240, 0.35) 0.8px, transparent 0);
+    background-size: 7px 7px, 5px 5px;
+    background-position: 0 0, 2px 3px;
+  }
+
+  /* Smooth editorial card hover */
+  .ticket-surface {
+    background-color: #FFFFFF;
+    border: 1px solid #E5D2BC;
+    box-shadow: 0 2px 0 #EFE0CE, 0 12px 26px -18px rgba(59, 38, 30, 0.24);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 200ms ease,
+                box-shadow 200ms ease;
+  }
+
+  .ticket-surface-interactive:hover {
+    transform: translateY(-2px);
+    border-color: #CEB497;
+    box-shadow: 0 4px 0 #E5D2BC, 0 18px 34px -18px rgba(59, 38, 30, 0.32);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Gentle scrollbar styled to match warm palette */
+  .takumi-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .takumi-scroll::-webkit-scrollbar-track {
+    background: #F8F0E4;
+  }
+  .takumi-scroll::-webkit-scrollbar-thumb {
+    background: #D6C2AA;
+    border-radius: 999px;
+    border: 2px solid #F8F0E4;
+  }
+  .takumi-scroll::-webkit-scrollbar-thumb:hover {
+    background: #A89486;
+  }
+}
+
+/* Blend #FFF8EE illustration backgrounds cleanly into cream & ivory surfaces */
+.art-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
