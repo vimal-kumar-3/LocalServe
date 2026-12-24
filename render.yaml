@@ -35,16 +35,10 @@ services:
         generateValue: true
       - key: FRONTEND_URL
         sync: false
-      - key: S3_ENDPOINT
-        sync: false
-      - key: S3_REGION
-        sync: false
-      - key: S3_BUCKET
-        sync: false
-      - key: S3_ACCESS_KEY_ID
-        sync: false
-      - key: S3_SECRET_ACCESS_KEY
-        sync: false
+      - key: UPLOAD_STORAGE
+        value: local
+      - key: UPLOAD_ALLOW_EPHEMERAL
+        value: "true"
 
   - type: web
     name: takumi-frontend
